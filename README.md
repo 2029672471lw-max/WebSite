@@ -1,1 +1,62 @@
-# Website
+# WebSite
+## 项目简介
+用于宣传梨园
+## 功能需求
+- 前端
+	- 展示，宣传
+- 后端
+	- 园主/管理员，上传宣传视频/图片/文章
+		通过用户uid来识别园主，或管理员。展示不同的前端与功能
+	- 用户注册与登录功能
+		用户可通过手机号进行注册与登录
+	- 订单系统
+- 角色权限
+	- 网站管理员
+	- 园主
+		可增删管理员，上传文章
+	- 管理员
+		可上传文章
+	- 用户
+		可进行订购，投稿
+	- 游客
+		只能浏览网站
+## 整体架构
+- 采用分布式，通过grpc通信
+	- 用户管理服务器
+		负责人员增删，与身份修改，记录登录信息(token等信息)
+	- 网关服务器
+		负责请求与转发，通过grpc调用其他服务器
+	- 验证服务器
+		负责派送验证码，注册确认与登录确认
+	- 订单管理服务器
+		负责订单的信息增添与记录，后续可能与其他系统对接，或者被舍弃
+	- 网页前端服务器
+		负责发送前端文件
+	- 文章管理服务器
+		负责文章投递管理，比如增删查改
+- 其他需求
+	- 验证服务器密码加密
+	- 通信信息加密
+	- ip封禁防止Dos攻击
+	- sql注入防范
+## 技术栈
+Git，Docker，Go，Mysql，Redis，Grpc，Vue
+## 目录结构
+- `frontend/`
+	- `WebServer/`
+- `backend/`
+	- `VerifyServer/`
+	- `UserMgrServer/`
+	- `GateServer/`
+	- `OrderMgrServer/`
+	- `ArticleMgrServer/`
+- `doc/`
+	- `Server Details`
+	- `Grpc Api`
+	- `RunTime Requirements`
+	- `Config Instruction`
+	- `Redis Instruction`
+	- `Mysql Instruction`
+	- `Git Workflow`
+
+
