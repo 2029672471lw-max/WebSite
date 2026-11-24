@@ -40,7 +40,7 @@
 	- ip封禁防止Dos攻击
 	- sql注入防范
 ## 技术栈
-Git，Docker，Go，Mysql，Redis，Grpc，Vue
+Git，Docker，Go，Mysql，Redis，Grpc，React
 ## 目录结构
 - `frontend/`
 	- `WebServer/`
