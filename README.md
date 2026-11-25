@@ -22,16 +22,16 @@
 		只能浏览网站
 ## 整体架构
 - 采用分布式，通过grpc通信
-	- 用户管理服务器
-		负责人员增删，与身份修改，记录登录信息(token等信息)
+	- 网页前端服务器
+		负责转发前端文件
 	- 网关服务器
 		负责请求与转发，通过grpc调用其他服务器
+	- 用户管理服务器
+		负责人员增删，与身份修改，记录登录信息(token等信息)
 	- 验证服务器
 		负责派送验证码，注册确认与登录确认
 	- 订单管理服务器
 		负责订单的信息增添与记录，后续可能与其他系统对接，或者被舍弃
-	- 网页前端服务器
-		负责发送前端文件
 	- 文章管理服务器
 		负责文章投递管理，比如增删查改
 - 其他需求
@@ -43,11 +43,12 @@
 Git，Docker，Go，Mysql，Redis，Grpc，React
 ## 目录结构
 - `frontend/`
-	- `WebServer/`
+	- `web/`
 - `backend/`
-	- `VerifyServer/`
-	- `UserMgrServer/`
+	- `WebServer/`
 	- `GateServer/`
+	- `UserMgrServer/`
+	- `VerifyServer/`
 	- `OrderMgrServer/`
 	- `ArticleMgrServer/`
 - `doc/`
