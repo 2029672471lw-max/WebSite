@@ -1,6 +1,6 @@
 ## WebServer
 ### 文件结构
-- `WebServer/`
+- `GateServer/`
     - `cmd/`
         - `webserver`
             - `main.go`

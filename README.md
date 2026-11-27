@@ -45,7 +45,6 @@ Git，Docker，Go，Mysql，Redis，Grpc，React
 - `frontend/`
 	- `web/`
 - `backend/`
-	- `WebServer/`
 	- `GateServer/`
 	- `UserMgrServer/`
 	- `VerifyServer/`
