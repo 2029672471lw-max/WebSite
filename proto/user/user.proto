@@ -1,4 +1,20 @@
-syntax = "proto3"
+syntax = "proto3";
 
-package user
+package user;
 
+option go_package = "GateServer/internal/pb/user;userpb";
+
+service UserMgrService{
+    rpc Login(LoginRequest) returns (LoginResponse);
+}
+//Login
+message LoginRequest{
+    string request_id = 1;
+    string phone = 2;
+    string password = 3;
+} 
+message LoginResponse{
+    int32 error_code = 1;
+    string access_token = 2;
+    int32 expires_in = 3;
+}

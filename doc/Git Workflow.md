@@ -15,8 +15,7 @@ fix/*                   普通缺陷修复
 docs/*                  纯文档变更
 config/*                 依赖升级、构建配置
 chore/*                 杂项更改，如.gitignore
-refactor/*              不改变行为的重
-构
+refactor/*              不改变行为的重构
 ```
 
 ### 分支生命周期
