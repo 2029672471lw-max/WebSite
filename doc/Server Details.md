@@ -14,6 +14,9 @@
     - `web/`
     - `configs/`
         - `config.yaml`
+    - `proto/`
+        - `verify/`
+            - `verify.proto`
 #### 结构说明
 - `cmd/`
     存储主程序的go文件，整个进程的入口
@@ -36,3 +39,30 @@
             用于与其他服务器通信
     - `grpc/`
         用于存储grpc的文件
+    - `proto/`
+        用来存放proto文件
+
+### 功能说明
+#### 手机验证服务
+计划订购阿里等短信验证服务
+#### 账号登录功能
+```
+前端
+ |
+ |   {phone,password}
+ v
+GateServer
+ |
+ |   {request_id,phone,password}
+ v
+UserMgrServer
+ |
+ |   {error,token}
+ v
+GateServer
+ |
+ |   {error，token}
+ v
+前端
+```
+

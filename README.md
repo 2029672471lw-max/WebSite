@@ -28,8 +28,6 @@
 		负责请求与转发，通过grpc调用其他服务器
 	- 用户管理服务器
 		负责人员增删，与身份修改，记录登录信息(token等信息)
-	- 验证服务器
-		负责派送验证码，注册确认与登录确认
 	- 订单管理服务器
 		负责订单的信息增添与记录，后续可能与其他系统对接，或者被舍弃
 	- 文章管理服务器
@@ -47,7 +45,6 @@ Git，Docker，Go，Mysql，Redis，Grpc，React
 - `backend/`
 	- `GateServer/`
 	- `UserMgrServer/`
-	- `VerifyServer/`
 	- `OrderMgrServer/`
 	- `ArticleMgrServer/`
 - `doc/`
@@ -58,5 +55,7 @@ Git，Docker，Go，Mysql，Redis，Grpc，React
 	- `Redis Instruction`
 	- `Mysql Instruction`
 	- `Git Workflow`
-
+- `proto/`
+	- `user/`
+- `recycle bin/`
 
