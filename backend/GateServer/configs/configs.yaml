@@ -1,0 +1,12 @@
+GateServer:
+  Host: "0.0.0.0"
+  Port: 1145
+UserMgrServer:
+  Host: "0.0.0.0"
+  Port: 1146
+VerifyServer:
+  Host: "0.0.0.0"
+  Port: 1147
+OrderServer:
+  Host: "0.0.0.0"
+  Port: 1148
