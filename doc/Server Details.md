@@ -49,19 +49,23 @@
 ```
 前端
  |
- |   {phone,password}
+ |  HTTPS
+ |  {phone,password}
  v
 GateServer
  |
- |   {request_id,phone,password}
+ |  gRPC
+ |  {request_id,phone,password}
  v
 UserMgrServer
  |
- |   {error,token}
+ |  gRPC
+ |  {error_code,access_token,expires_in}
  v
 GateServer
  |
- |   {error，token}
+ |  HTTPS
+ |  {error_code，data:{access_token,expires_in}}
  v
 前端
 ```
