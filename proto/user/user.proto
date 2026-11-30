@@ -17,4 +17,5 @@ message LoginResponse{
     int32 error_code = 1;
     string access_token = 2;
     int32 expires_in = 3;
+    string message = 4;
 }
