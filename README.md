@@ -54,7 +54,7 @@ Git，Docker，Go，Mysql，Redis，Grpc，React
 	- `RunTime Requirements`
 	- `Config Instruction`
 	- `Redis Instruction`
-	- `Mysql Instruction`
+	- `MySQL Instruction`
 	- `Git Workflow`
 - `proto/`
 	- `user/`
