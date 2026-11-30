@@ -1,0 +1,37 @@
+# users
+该表为用户表，由UserMgrServer服务端管理
+## 字段
+- `uid [BIGINT]`
+	- 用户唯一ID
+		- 从0递增
+- `role [TINYINT]`
+	- 用户身份
+		- 默认为3
+			- 0网站管理员
+			- 1园主
+			- 2园区管理员
+			- 3普通用户
+- `phone [VARCHAR(20)]`
+	- 用户的电话号码
+		- 必填项
+- `password_hash [VARCHAR(255)]`
+	- 经过哈希后的用户密码
+		- 必填项
+- `nickname [VARCHAR(20)] `
+	- 用户昵称
+		- 默认为用户
+- `avatar [VARCHAR(512)]`
+	- 用户头像的url
+		- 默认为默认头像地址
+- `email [VARCHARVARCHAR(255)`
+	- 用户邮箱
+		- 默认为NULL
+- `status [TINYINT]`
+	- 用户状态：正常，禁用，待激活
+		- 默认正常
+- `created_at [DATETIME(3)]`
+	- 用户注册时间
+- `updated_at [DATETIME(3)]`
+	- 最近更新时间
+- `deleted_at [DATETIME(3)]`
+	- 软删除时间
