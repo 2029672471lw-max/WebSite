@@ -4,43 +4,35 @@
     - `cmd/`
         - `webserver`
             - `main.go`
+            启动服务器
+        - `grpc`
+            - `user_generation.bat`
+            生成grpc文件
+    - `configs/`
+        - `configs.yaml`
+        配置文件存储
     - `internal/`
+        存储服务器实现的代码
         - `config/`
             - `config.go`
-        - `server/`
-            - `server.go`
+                读取config信息
+        - `grpc/`
+            用来实现与其他服务器grpc通信的文件
+        - `handler/`
+            请求处理逻辑实现
+            - `health_handler.go`
+            - `login_handler.go`
+        - `middleware/`
+            用于存储一些工具函数
+        - `pb/`
+            存放grpc生成的pb文件
+            - `user/`
         - `router/`
+            用于对请求的解耦与调用
             - `router.go`
-    - `web/`
-    - `configs/`
-        - `config.yaml`
-    - `proto/`
-        - `verify/`
-            - `verify.proto`
-#### 结构说明
-- `cmd/`
-    存储主程序的go文件，整个进程的入口
-- `internal/`
-    存储服务器实现的代码
-    - `config/`
-        - `config.go`
-            读取config信息
-    - `middleware/`
-        用于存储一些工具
-    - `server/`
-        - `server.go`
+        - `server/`
             储服务器管理与实现
-    - `handler`
-        请求处理逻辑实现
-        - `page_handler.go`
-        - `user_handler.go`
-    - `router/`
-        - `router.go`
-            用于与其他服务器通信
-    - `grpc/`
-        用于存储grpc的文件
-    - `proto/`
-        用来存放proto文件
+            - `server.go`
 
 ### 功能说明
 #### 手机验证服务
@@ -69,4 +61,21 @@ GateServer
  v
 前端
 ```
+## UserMgrServer
+- `UserMgrServer/`
+    - `cmd/`
+        - `webserver/`
+            - `main.go`
+        - `mysql/`
+            用于创建用户表
+            - `create_user_table.go`
+    - `internal/`
+        - `config/`
+        - `grpc/`
+        - `middleware/`
+        - `pb/`
+        - `router/`
+        - `server/`
+    - `configs/`
+        - `config.yaml`
 
