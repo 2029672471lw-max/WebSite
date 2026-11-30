@@ -22,20 +22,21 @@
 		只能浏览网站
 ## 整体架构
 - 采用分布式，通过grpc通信
-	- 网页前端服务器
-		负责转发前端文件
-	- 网关服务器
-		负责请求与转发，通过grpc调用其他服务器
-	- 用户管理服务器
+	- nginx
+		负责转发前端文件，将后端请求转发给GateServer
+	- GateServer
+		负责通过grpc调用其他服务器
+	- UserMgrServer
 		负责人员增删，与身份修改，记录登录信息(token等信息)
-	- 订单管理服务器
+	- OrderMgrServer
 		负责订单的信息增添与记录，后续可能与其他系统对接，或者被舍弃
-	- 文章管理服务器
+	- ArticleMgrServer
 		负责文章投递管理，比如增删查改
 - 其他需求
 	- 验证服务器密码加密
 	- 通信信息加密
 	- ip封禁防止Dos攻击
+	- 预防其他网络攻击与安全漏洞
 	- sql注入防范
 ## 技术栈
 Git，Docker，Go，Mysql，Redis，Grpc，React
