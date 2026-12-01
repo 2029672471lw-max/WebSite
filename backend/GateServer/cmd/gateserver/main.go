@@ -10,28 +10,24 @@ import (
 	"time"
 
 	"GateServer/internal/config"
-	"GateServer/internal/grpc"
+	mygrpc "GateServer/internal/grpc"
 	"GateServer/internal/router"
 	"GateServer/internal/server"
 )
 
 func main() {
-	cfg, err := config.LoadConfig("configs/configs.yaml")
+	cfg, err := config.LoadConfig()
 	if err != nil {
-		log.Fatal("配置文件读取失败")
+		log.Fatalf("配置文件读取失败 %v", err)
 	}
 	cfg.PrintConfig()
 	//拼凑配置文件信息
 	UserMgrAddr := cfg.UserMgrServer.Host + ":" + strconv.Itoa(cfg.UserMgrServer.Port)
 
-	//创建路由器与grpc客户端
-	user_client, err := grpc.NewUserClient(UserMgrAddr)
-	if err != nil {
-		log.Fatal("grpc.UserClient创建失败")
-	}
-	mux := router.NewRouter(user_client)
+	//启用gRPC并注册入路由器
+	mux := router.NewRouter(startGRPC(UserMgrAddr))
 
-	//创建HTTP服务器
+	//启用HTTP服务器监听前端
 	httpServer := server.CreateHTTPServer(strconv.Itoa(cfg.GateServer.Port), mux)
 
 	ctx, stop := signal.NotifyContext(
@@ -43,7 +39,6 @@ func main() {
 
 	//创建channel，以接受GoRoutine的错误信息
 	errCh := make(chan error, 1)
-
 	go func() {
 		log.Println("GateServer listening on:" + strconv.Itoa(cfg.GateServer.Port))
 		errCh <- httpServer.Start()
@@ -70,4 +65,12 @@ func main() {
 	if err := httpServer.Close(shutdownCtx); err != nil {
 		log.Println("GateServer stopped")
 	}
+}
+
+func startGRPC(userMgrAddr string) *mygrpc.UserClient {
+	user_client, err := mygrpc.NewUserClient(userMgrAddr)
+	if err != nil {
+		log.Fatal("grpc.UserClient创建失败")
+	}
+	return user_client
 }

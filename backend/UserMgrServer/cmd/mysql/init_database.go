@@ -5,7 +5,6 @@ import (
 	"fmt"
 	"log"
 	"strconv"
-	"time"
 
 	_ "github.com/go-sql-driver/mysql"
 
@@ -13,25 +12,19 @@ import (
 )
 
 func main() {
-	cfg, err := config.LoadConfig("configs/configs.yaml")
-	if err != nil {
+
+	if err := config.LoadConfig(); err != nil {
 		log.Fatal("config文件读取错误", err)
 	}
 
 	//建立数据库 CREATE DATABASE
-	dsn := cfg.MySQL.User + ":" + cfg.MySQL.Password + "@tcp(" + cfg.MySQL.Host + ":" +
-		strconv.Itoa(cfg.MySQL.Port) + ")/"
+	dsn := config.Cfg.MySQL.User + ":" + config.Cfg.MySQL.Password + "@tcp(" + config.Cfg.MySQL.Host + ":" +
+		strconv.Itoa(config.Cfg.MySQL.Port) + ")/"
 
 	db, err := sql.Open("mysql", dsn)
 	if err != nil {
 		log.Fatal(err)
 	}
-
-	//连接池的设置
-	db.SetMaxOpenConns(20)
-	db.SetMaxIdleConns(10)
-	db.SetConnMaxLifetime(time.Hour)
-	db.SetConnMaxIdleTime(10 * time.Minute)
 
 	if err := db.Ping(); err != nil {
 		db.Close()
@@ -42,7 +35,7 @@ func main() {
 		"CREATE DATABASE IF NOT EXISTS `%s` "+
 			"CHARACTER SET utf8mb4 "+
 			"COLLATE utf8mb4_unicode_ci",
-		cfg.MySQL.TableName,
+		config.Cfg.MySQL.TableName,
 	)
 
 	if _, err = db.Exec(query); err != nil {
@@ -51,11 +44,17 @@ func main() {
 	db.Close()
 
 	//建立User表 CREATE TABLE
-	dsn += cfg.MySQL.TableName + "?parseTime=True&loc=Local"
+	dsn += config.Cfg.MySQL.TableName + "?parseTime=True&loc=Local"
 	db, err = sql.Open("mysql", dsn)
 	if err != nil {
 		log.Fatal(err)
 	}
+
+	if err := db.Ping(); err != nil {
+		db.Close()
+		log.Fatal("MySQl无法连接", err)
+	}
+
 	query = `
 	CREATE TABLE IF NOT EXISTS users (
 	    uid BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,

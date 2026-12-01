@@ -3,11 +3,11 @@ package router
 import (
 	"net/http"
 
-	"GateServer/internal/grpc"
+	mygrpc "GateServer/internal/grpc"
 	"GateServer/internal/handler"
 )
 
-func NewRouter(userClient *grpc.UserClient) http.Handler {
+func NewRouter(userClient *mygrpc.UserClient) http.Handler {
 	mux := http.NewServeMux()
 	login_handler := handler.NewLoginHandler(userClient)
 
