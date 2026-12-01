@@ -9,16 +9,16 @@ import (
 	"strings"
 	"time"
 
-	"GateServer/internal/grpc"
+	mygrpc "GateServer/internal/grpc"
 	tool "GateServer/internal/middleware"
 )
 
 // 定义LoginHandler与其构造函数
 type LoginHandler struct {
-	userClient *grpc.UserClient
+	userClient *mygrpc.UserClient
 }
 
-func NewLoginHandler(userClient *grpc.UserClient) *LoginHandler {
+func NewLoginHandler(userClient *mygrpc.UserClient) *LoginHandler {
 	return &LoginHandler{
 		userClient: userClient,
 	}

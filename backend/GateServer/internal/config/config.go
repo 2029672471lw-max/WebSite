@@ -19,8 +19,8 @@ type ServerConfig struct {
 	Port int    `yaml:"Port"`
 }
 
-func LoadConfig(path string) (*Config, error) {
-	data, err := os.ReadFile(path)
+func LoadConfig() (*Config, error) {
+	data, err := os.ReadFile("configs/configs.yaml")
 	if err != nil {
 		return nil, fmt.Errorf("read config error: %w", err)
 	}

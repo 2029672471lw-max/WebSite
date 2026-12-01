@@ -13,6 +13,7 @@ type Config struct {
 	VerifyServer  ServerConfig `yaml:"VerifyServer"`
 	OrderServer   ServerConfig `yaml:"OrderServer"`
 	MySQL         MySQLConfig  `yaml:"MySQL"`
+	Jwt           JwtConfig    `yaml:"Jwt"`
 }
 
 type ServerConfig struct {
@@ -28,18 +29,28 @@ type MySQLConfig struct {
 	TableName string `yaml:"TableName"`
 }
 
-func LoadConfig(path string) (*Config, error) {
-	data, err := os.ReadFile(path)
+type JwtConfig struct {
+	Secret string `yaml:"secret"`
+}
+
+func LoadConfig() error {
+	//读取解压configs.yaml
+	data, err := os.ReadFile("configs/configs.yaml")
 	if err != nil {
-		return nil, fmt.Errorf("read config error: %w", err)
+		return fmt.Errorf("read config error: %w", err)
 	}
-
-	var cfg Config
-
-	if err := yaml.Unmarshal(data, &cfg); err != nil {
-		return nil, fmt.Errorf("parse config: %w", err)
+	if err := yaml.Unmarshal(data, &Cfg); err != nil {
+		return fmt.Errorf("parse config error: %w", err)
 	}
-	return &cfg, nil
+	//读取解压jwt.yaml
+	data, err = os.ReadFile("configs/jwt.yaml")
+	if err != nil {
+		return fmt.Errorf("read config error: %w", err)
+	}
+	if err = yaml.Unmarshal(data, &Cfg); err != nil {
+		return fmt.Errorf("parse config error: %w", err)
+	}
+	return nil
 }
 
 func (cfg *Config) PrintConfig() {
@@ -69,3 +80,5 @@ func (cfg *Config) PrintConfig() {
 	fmt.Printf("TableName: %s\n", cfg.MySQL.TableName)
 	fmt.Printf("========================")
 }
+
+var Cfg Config
