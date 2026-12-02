@@ -21,7 +21,47 @@
 	- 游客
 		只能浏览网站
 ## 整体架构
-- 采用分布式，通过grpc通信
+```mermaid
+flowchart TB
+    User["用户浏览器"]
+
+    subgraph Frontend["前端层"]
+        Nginx["Nginx"]
+        Web["Web"]
+    end
+
+    subgraph Backend["后端服务层"]
+        Gate["GateServer"]
+
+        subgraph Services["业务服务层"]
+            UserMgr["UserMgrServer"]
+            Article["ArticleMgrServer"]
+            Order["OrderServer"]
+        end
+    end
+
+    subgraph Storage["数据存储层"]
+        MySQL[("MySQL")]
+        File["图片 / 视频存储"]
+    end
+
+    User -->|"HTTPS"| Nginx
+    Nginx -->|"静态资源"| User
+    User -->|"加载并运行"| Web
+    Web -->|"HTTP API"| Nginx
+    Nginx -->|"反向代理 /api"| Gate
+
+    Gate <-->|"gRPC"| UserMgr
+    Gate <-->|"gRPC"| Article
+    Gate <-->|"gRPC"| Order
+
+    UserMgr --> MySQL
+    Article --> MySQL
+    Order --> MySQL
+
+    Article --> File
+```
+- 服务端内部采用分布式，通过grpc通信
 	- nginx
 		负责转发前端文件，将后端请求转发给GateServer
 	- GateServer
