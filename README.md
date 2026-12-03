@@ -89,13 +89,18 @@ Git，Docker，Go，Mysql，Redis，Grpc，React
 	- `OrderMgrServer/`
 	- `ArticleMgrServer/`
 - `doc/`
-	- `Server Details`
-	- `Grpc Api`
-	- `RunTime Requirements`
-	- `Config Instruction`
-	- `Redis Instruction`
-	- `MySQL Instruction`
-	- `Git Workflow`
+	- `AI/`
+		- `AI_WORK_LOG/`
+			- `Web/`
+			- `GateServer/`
+		- `AI_RULES.md`
+	- `Server Details.md`
+	- `Grpc Api.md`
+	- `RunTime Requirements.md`
+	- `Config Instruction.md`
+	- `Redis Instruction.md`
+	- `MySQL Instruction.md`
+	- `Git Workflow.md`
 - `proto/`
 	- `user/`
 - `recycle bin/`
