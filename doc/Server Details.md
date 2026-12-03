@@ -1,4 +1,4 @@
-## WebServer
+## GateServer
 ### 文件结构
 - `GateServer/`
     - `cmd/`
