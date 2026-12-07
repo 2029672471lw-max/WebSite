@@ -79,3 +79,6 @@ GateServer
     - `configs/`
         - `config.yaml`
 
+
+## Web 静态预览
+frontend/web/public/orchard/index.html 为独立梨园首页，images/ 存放展示图片。无需启动服务。
