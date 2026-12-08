@@ -1,13 +1,29 @@
 <!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>web</title>
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>义信梨园 · 云山秋月梨</title>
+<meta name="description" content="云山镇撞上村的秋月梨，在一排排水平网架下长大。跟着果农的脚步，看看一颗梨从枝头到装箱要经过哪些工序。">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<!-- 分享卡标签必须写死在静态 head 里：抓取分享卡的爬虫不执行 JS。
+     这里放全站默认值（首页）；按页差异化需要预渲染，见 docs/prelaunch-checklist.md 风险 R1/R3。
+     og:url / og:image 里的 example.com 与 robots.txt、sitemap.xml 一样是占位，上线前一起替换。 -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="义信梨园">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="义信梨园 · 云山秋月梨">
+<meta property="og:description" content="云山镇撞上村的秋月梨，在一排排水平网架下长大。跟着果农的脚步，看看一颗梨从枝头到装箱要经过哪些工序。">
+<meta property="og:url" content="https://example.com/">
+<meta property="og:image" content="https://example.com/images/pear-illustration.webp">
+<meta property="og:image:alt" content="绿叶之间枝头挂着金黄的梨">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="义信梨园 · 云山秋月梨">
+<meta name="twitter:description" content="云山镇撞上村的秋月梨，在一排排水平网架下长大。跟着果农的脚步，看看一颗梨从枝头到装箱要经过哪些工序。">
+<meta name="twitter:image" content="https://example.com/images/pear-illustration.webp">
+</head>
+<body>
+<div id="root"></div>
+<script type="module" src="/src/main.tsx"></script>
+</body>
 </html>
