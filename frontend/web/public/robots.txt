@@ -1,0 +1,14 @@
+# robots.txt · 义信梨园
+#
+# 【上线前必须做】把下面 Sitemap 行里的 example.com 换成真实域名，
+# 同时把 public/sitemap.xml 里每个 <loc> 的 example.com 一起换掉，然后重新 npm run build。
+#
+# 【重要】不要 Disallow /assets/。
+# 本站是客户端渲染（CSR）的 React SPA，页面内容要靠 /assets/*.js 执行后才出现。
+# 一旦禁止抓取 /assets/，Googlebot 只能看到一个空的 <div id="root">，页面会被判为无内容。
+# 同理也不要 Disallow /images/——图片需要被抓取才能在图片搜索里出现。
+
+User-agent: *
+Allow: /
+
+Sitemap: https://example.com/sitemap.xml
