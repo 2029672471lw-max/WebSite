@@ -7,7 +7,7 @@ export default function SiteFooter() {
       <div className="wrap bar">
         <div>
           <small>{footer.eyebrow}</small>
-          <p>{footer.address}</p>
+          <p>青岛义信生态农业科技有限公司<br />{footer.address}</p>
         </div>
         <a className="link" href={footer.mapHref} target="_blank" rel="noopener">
           {footer.mapLabel}

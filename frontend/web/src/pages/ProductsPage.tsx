@@ -91,6 +91,18 @@ export default function ProductsPage() {
           看看梨从枝头到装箱要经过什么 →
         </Link>
       </section>
+      <section className="feature-band">
+        <div className="wrap">
+          <h2>产地怎样筛选果品</h2>
+          <div className="grid">
+            <ArticleCard title="看果面与果肉" description="挑选时关注着色和果面完整度，并通过切果观察果肉是否出现异常。" />
+            <ArticleCard title="测甜度与果重" description="2023 年版企业宣传册列出的筛选指标包括糖度 13 度以上、单果重 350 克以上，并允许一定比例的果实低于指标。" />
+            <ArticleCard title="记录生产过程" description="园区将生产记录录入青岛市农产品质量安全追溯平台，便于关联生产信息。" />
+          </div>
+          <p>筛选指标来自企业历史材料，实际规格与检测结果以对应批次为准。</p>
+          <Link className="link" to="/certificates">查看认证资料 →</Link>
+        </div>
+      </section>
     </>
   );
 }

@@ -174,3 +174,10 @@ nav [aria-current="page"] { font-weight: bold; text-decoration: underline; text-
 /* 网格内的证书图保持在卡片边界内。 */
 .certificate-card { min-width: 0; grid-template-columns: minmax(0, 1fr); }
 .certificate-image { min-width: 0; grid-template-columns: minmax(0, 1fr); }
+
+/* 新增专题沿用全站版心和图文分栏。 */
+.feature-band { background: #ede9d8; }
+.brochure-figure { margin: 0; }
+.brochure-figure img { height: auto; }
+.brochure-figure figcaption { margin-top: 10px; font-size: 14px; }
+footer .bar { height: auto; min-height: 74px; }
