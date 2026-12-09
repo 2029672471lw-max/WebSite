@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import PageIntro from '../components/PageIntro';
 import PageSeo from '../components/PageSeo';
 import { newsItems } from '../data/news';
@@ -11,14 +12,19 @@ export default function NewsPage() {
         path="/news"
       />
       <PageIntro title="梨园动态" description="从秋梨采收到田间课堂，看看这些年梨园和云山镇的变化。" />
-      {/*
-        刻意与原站一致：news.html 就是 .page-intro 的 <h1> 之后直接在 <article> 里写 <h3>，
-        该 section 没有 h2，因此这里存在 h1 → h3 的层级跳级。
-        改成 <h2> 会命中 site.css 的 h2{font-size:clamp(32px,4vw,60px)}，把卡片标题撑成巨字，
-        破坏"逐像素还原原站"的验收项；补一个 h2 分节标题则要新增原文没有的文案。
-        故此处保留 h3，不做 heading 层级"优化"。
-      */}
+      <section className="feature-band">
+        <div className="wrap">
+          <h2>梨园发展纪事</h2>
+          <div className="grid">
+            <article><h3>2023 年 · 园区数字化</h3><p>义信与成都智棚农业合作推进数字农业建设。企业同年通过质量、环境和职业健康安全管理体系认证。</p></article>
+            <article><h3>2024 年 · 青岛优品</h3><p>云山义信梨获评「青岛优品」。</p></article>
+            <article><h3>2026 年 · 企业发展</h3><p>企业简介将青岛市农业产业化重点龙头企业列为这一年的发展记录。</p></article>
+          </div>
+          <Link className="link" to="/about">查看企业发展历程 →</Link>
+        </div>
+      </section>
       <section className="wrap news-list">
+        <h2>媒体档案</h2>
         {newsItems.map((item) => (
           <article key={item.id}>
             <small>{item.source}</small>

@@ -15,8 +15,16 @@ const timelineItems: readonly TimelineItem[] = [
     description: '在云山镇流转丘陵地，开始建设秋月梨园。',
   },
   {
-    title: '在果园试验种植办法',
-    description: '探索水平网架和拉枝修剪，并将环境监测数据用于园区管理。',
+    title: '2017 年 · 公司成立',
+    description: '5 月 11 日，青岛义信生态农业科技有限公司成立。同年引进并培育秋月梨。',
+  },
+  {
+    title: '2018 年 · 智慧农业园区',
+    description: '联合农业研究和技术团队，探索智能灌溉、田间检测和精准施肥。',
+  },
+  {
+    title: '2023 年 · 农事管理数字化',
+    description: '与成都智棚农业合作推进数字农业建设，将设备监测和部分管理操作接入手机与电脑。',
   },
   {
     title: '把经验带到果农课堂',
@@ -109,6 +117,16 @@ export default function AboutPage() {
         <Link className="link" to="/news">
           查看云山镇与梨园的报道 →
         </Link>
+      </section>
+      <section className="feature-band">
+        <div className="wrap split">
+          <img className="feature-photo" src="/images/brochure/orchard-rows.webp" width="440" height="394" loading="lazy" alt="宣传册里的梨园树行和草地" />
+          <div>
+            <h2>订单农业怎样运转</h2>
+            <p>公司和合作社把种植与收购衔接起来。种植前提供生产资料，生长季安排技术指导，到了采收期再衔接收购、储存和销售。</p>
+            <p>这种合作让果农可以在种植阶段就了解收购要求，也让园区能和周边种植户共同安排采收与供货。</p>
+          </div>
+        </div>
       </section>
     </>
   );

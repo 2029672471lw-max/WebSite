@@ -88,6 +88,19 @@ export default function GrowingPage() {
           回到秋月梨介绍 →
         </Link>
       </section>
+      <section className="feature-band">
+        <div className="wrap split">
+          <figure className="brochure-figure">
+            <img src="/images/brochure/field-monitoring.webp" width="903" height="508" loading="lazy" alt="多层土壤墒情传感器与太阳能气象站" />
+            <figcaption>企业宣传册中的土壤墒情监测和小气候监测设备。</figcaption>
+          </figure>
+          <div>
+            <h2>果园里的设备看什么</h2>
+            <p>多层土壤传感器记录不同深度的含水变化，帮助果农判断水有没有到达根系所在的土层。气象站记录温湿度、雨量和风速，辅助安排巡园和灌溉。</p>
+            <p>2023 年，园区推进数字农业建设，把远程虫情监测、环境监测和园区管理放进同一套工作流程。果农可以在手机或电脑上查看记录，再结合现场情况安排操作。</p>
+          </div>
+        </div>
+      </section>
     </>
   );
 }

@@ -74,3 +74,11 @@ export const certificates: readonly Certificate[] = [
     height: 198,
   },
 ];
+
+/** 从 2023 年企业宣传册拆出的历史认证资料。 */
+export const brochureCertificates: readonly Certificate[] = [
+  { id: 'green-food', title: '绿色食品证书', src: '/images/brochure/green-food.webp', width: 295, height: 408 },
+  { id: 'quality-management', title: '质量管理体系认证证书', src: '/images/brochure/quality-management.webp', width: 303, height: 437 },
+  { id: 'environment-management', title: '环境管理体系认证证书', src: '/images/brochure/environment-management.webp', width: 307, height: 439 },
+  { id: 'occupational-safety', title: '职业健康安全管理体系认证证书', src: '/images/brochure/occupational-safety.webp', width: 307, height: 443 },
+];
